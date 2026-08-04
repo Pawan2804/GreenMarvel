@@ -1,9 +1,9 @@
 import '../models/product.dart';
 
 final List<Product> sampleProducts = [
-
   Product(
     id: "DH001",
+    category: "Organic Groceries",
     name: "Toor Dal",
     brand: "DeHaat Honest Farms",
     weight: "1 Kg",
@@ -16,6 +16,7 @@ final List<Product> sampleProducts = [
 
   Product(
     id: "DH002",
+    category: "Organic Groceries",
     name: "Moong Dal",
     brand: "DeHaat Honest Farms",
     weight: "1 Kg",
@@ -28,6 +29,7 @@ final List<Product> sampleProducts = [
 
   Product(
     id: "DH003",
+    category: "Organic Groceries",
     name: "Chana Dal",
     brand: "DeHaat Honest Farms",
     weight: "1 Kg",

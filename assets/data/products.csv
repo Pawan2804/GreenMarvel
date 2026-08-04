@@ -1,0 +1,119 @@
+Sr.No.,Company,Main Category,Sub Category ,SKU CODE,Product Name,HSN Code,Pack Size,MRP,Selling Price,Product Image
+1,DeHaat,Organic Products,Rice,25000029,Biryani Basmati Rice,10063020,1 Kg,235,176,assets/images/products/biryani_basmati_rice.jpg
+2,DeHaat,Organic Products,Pulses,25000001,Chana Dal,07139010,500 Gm,105,79,assets/images/products/chana_dal.jpg
+3,DeHaat,Organic Products,Pulses,25000002,Chana Dal,07139010,1 Kg,205,154,assets/images/products/chana_dal.jpg
+4,DeHaat,Organic Products,Pulses,25000005,Kabuli Chana,07132000,500 Gm,175,131,assets/images/products/kabuli_chana.jpg
+5,DeHaat,Organic Products,Pulses,25000006,Kabuli Chana,07132000,1 Kg,340,255,assets/images/products/kabuli_chana.jpg
+6,DeHaat,Organic Products,Pulses,25000003,Chana,07139090,500 Gm,98,74,assets/images/products/chana.jpg
+7,DeHaat,Organic Products,Pulses,25000004,Chana,07139090,1 Kg,198,149,assets/images/products/chana.jpg
+8,DeHaat,Organic Products,Pulses,25000007,Moong Dal Chilka,07139010,500 Gm,140,105,assets/images/products/moong_dal_chilka.jpg
+9,DeHaat,Organic Products,Pulses,25000008,Moong Dal Chilka,07139010,1 Kg,275,206,assets/images/products/moong_dal_chilka.jpg
+10,DeHaat,Organic Products,Pulses,25000009,Moong Dal,07139090,500 Gm,133,100,assets/images/products/moong_dal.jpg
+11,DeHaat,Organic Products,Pulses,25000010,Moong Dal,07139090,1 Kg,265,199,assets/images/products/moong_dal.jpg
+12,DeHaat,Organic Products,Pulses,25000011,Green Moong,07139090,500 Gm,125,94,assets/images/products/green_moong.jpg
+13,DeHaat,Organic Products,Pulses,25000012,Green Moong,07139090,1 Kg,245,184,assets/images/products/green_moong.jpg
+14,DeHaat,Organic Products,Pulses,25000013,Rajma (CHITRA),07133300,500 Gm,168,126,assets/images/products/rajma_chitra.jpg
+15,DeHaat,Organic Products,Pulses,25000014,Rajma (CHITRA),07133300,1 Kg,330,248,assets/images/products/rajma_chitra.jpg
+16,DeHaat,Organic Products,Pulses,25000015,Rajma (KASHMIRI),07133300,500 Gm,145,109,assets/images/products/rajma_kashmiri.jpg
+17,DeHaat,Organic Products,Pulses,25000016,Rajma (KASHMIRI),07133300,1 Kg,280,210,assets/images/products/rajma_kashmiri.jpg
+18,DeHaat,Organic Products,Pulses,25000027,Raw Peanuts,08028030,500 Gm,148,111,assets/images/products/raw_peanuts.jpg
+19,DeHaat,Organic Products,Pulses,25000028,Raw Peanuts,08028030,1 Kg,299,224,assets/images/products/raw_peanuts.jpg
+20,DeHaat,Organic Products,Rice,25000032,Sona Masuri Rice,10063090,1 Kg,130,98,assets/images/products/sona_masuri_rice.jpg
+21,DeHaat,Organic Products,Pulses,25000017,Toor Dal (ARHAR DAL),07139010,500 Gm,168,126,assets/images/products/toor_dal.jpg
+22,DeHaat,Organic Products,Pulses,25000018,Toor Dal (ARHAR DAL),07139010,1 Kg,280,210,assets/images/products/toor_dal.jpg
+23,DeHaat,Organic Products,Pulses,25000025,Urad Dal Chilka,07139010,500 Gm,130,98,assets/images/products/urad_dal_chilka.jpg
+24,DeHaat,Organic Products,Pulses,25000026,Urad Dal Chilka,07139010,1 Kg,260,195,assets/images/products/urad_dal_chilka.jpg
+25,DeHaat,Organic Products,Pulses,25000023,Urad Dal,07139090,500 Gm,150,113,assets/images/products/urad_dal.jpg
+26,DeHaat,Organic Products,Pulses,25000024,Urad Dal,07139090,1 Kg,290,218,assets/images/products/urad_dal.jpg
+27,DeHaat,Organic Products,Pulses,25000019,Urad Kali,07139010,500 Gm,135,101,assets/images/products/urad_kali.jpg
+28,DeHaat,Organic Products,Pulses,25000020,Urad Kali,07139010,1 Kg,260,195,assets/images/products/urad_kali.jpg
+29,DeHaat,Organic Products,Pulses,25000021,Urad Whole,07139090,500 Gm,150,113,assets/images/products/urad_whole.jpg
+30,DeHaat,Organic Products,Pulses,25000022,Urad Whole,07139090,1 Kg,290,218,assets/images/products/urad_whole.jpg
+31,DeHaat,Organic Products,Value Added,25000111,Poha Thick,11041900,500 Gm,70,53,assets/images/products/poha_thick.jpg
+32,DeHaat,Organic Products,Value Added,25000114,Phool Makhana (PREMIUM),08029900,100 Gm,320,240,assets/images/products/phool_makhana.jpg
+33,DeHaat,Organic Products,Value Added,25000140,Phool Makhana (PREMIUM),08029900,200 Gm,590,443,assets/images/products/phool_makhana.jpg
+34,DeHaat,Organic Products,Value Added,25000118,Jaggery Powder,17011410,400 Gm,82,62,assets/images/products/jaggery_powder.jpg
+35,DeHaat,Organic Products,Pulses,25000141,Red Masoor Dal Split,07139010,500 Gm,127,95,assets/images/products/red_masoor_dal_split.jpg
+36,DeHaat,Organic Products,Pulses,25000142,Red Masoor Dal Split,07139010,1 Kg,250,188,assets/images/products/red_masoor_dal_split.jpg
+37,DeHaat,Organic Products,Pulses,25000143,Cowpea White / Lobiya,07139010,500 Gm,132,99,assets/images/products/lobiya.jpg
+38,DeHaat,Organic Products,Pulses,25000144,Cowpea White / Lobiya,07139010,1 Kg,264,198,assets/images/products/lobiya.jpg
+39,DeHaat,Organic Products,Value Added,25000147,Sooji / Rava,11010000,500 Gm,58,44,assets/images/products/sooji.jpg
+40,DeHaat,Organic Products,Value Added,25000112,Broken Wheat / Dalia,11031900,500 Gm,59,44,assets/images/products/broken_wheat.jpg
+41,DeHaat,Organic Products,Value Added,25000156,Brown Sugar (SULPHUR FREE),17011390,500 Gm,80,60,assets/images/products/brown_sugar.jpg
+42,DeHaat,Organic Products,Value Added,25000119,Brown Sugar (SULPHUR FREE),17011390,1 Kg,148,111,assets/images/products/brown_sugar.jpg
+43,DeHaat,Organic Products,Spices,25000120,Black Pepper Whole,09041130,100 Gm,190,143,assets/images/products/black_pepper.jpg
+44,DeHaat,Organic Products,Spices,25000121,Coriander Whole,09092200,100 Gm,50,38,assets/images/products/coriander_whole.jpg
+45,DeHaat,Organic Products,Spices,25000122,Cumin Whole (JEERA),09093200,100 Gm,125,94,assets/images/products/cumin_whole.jpg
+46,DeHaat,Organic Products,Spices,25000124,Black Mustard,09109927,100 Gm,35,26,assets/images/products/black_mustard.jpg
+47,DeHaat,Organic Products,Spices,25000125,Red Chilli Whole,09042219,100 Gm,80,60,assets/images/products/red_chilli_whole.jpg
+48,DeHaat,Organic Products,Spices,25000126,Green Cardamom,09083190,50 Gm,390,293,assets/images/products/green_cardamom.jpg
+49,DeHaat,Organic Products,Spices,25000127,Clove,09071090,50 Gm,190,143,assets/images/products/clove.jpg
+50,DeHaat,Organic Products,Spices,25000128,Bay Leaf,09109990,50 Gm,55,41,assets/images/products/bay_leaf.jpg
+51,DeHaat,Organic Products,Value Added,25000117,Himalayan Pink Salt,25010020,1 Kg,120,90,assets/images/products/himalayan_pink_salt.jpg
+52,DeHaat,Organic Products,Spices,25000148,Ajwain (CARROM SEEDS),09109914,100 Gm,80,60,assets/images/products/ajwain.jpg
+53,DeHaat,Organic Products,Spices,25000149,Fenugreek (METHI),09109924,200 Gm,67,50,assets/images/products/fenugreek.jpg
+54,DeHaat,Organic Products,Spices,25000150,Sesame White (TIL),12074090,200 Gm,118,89,assets/images/products/sesame_white.jpg
+55,DeHaat,Organic Products,Spices,25000151,Saunf (FENNEL),09093200,100 Gm,82,62,assets/images/products/saunf.jpg
+56,DeHaat,Organic Products,Spices,25000152,Tamarind (IMLI),08134010,500 Gm,270,203,assets/images/products/tamarind.jpg
+57,DeHaat,Organic Products,Spices,25000153,Black Cardamom,09061110,30 Gm,112,84,assets/images/products/black_cardamom.jpg
+58,DeHaat,Organic Products,Spices,25000154,Cinnamon Bark (DALCHINI),09109990,50 Gm,120,90,assets/images/products/cinnamon_bark.jpg
+59,DeHaat,Organic Products,Spices,25000155,Kasuri Methi,09083290,25 Gm,40,30,assets/images/products/kasuri_methi.jpg
+60,DeHaat,Organic Products,Flours,25000186,Besan (100% Chana Dal),11061090,500 Gm,120,90,assets/images/products/besan.jpg
+61,DeHaat,Organic Products,Value Added,25000189,Sabudana (SAGO),19030000,500 Gm,99,74,assets/images/products/sabudana.jpg
+62,DeHaat,Organic Products,Flours,25000187,Sattu (100% Chana ),11061090,500 Gm,145,109,assets/images/products/sattu.jpg
+63,DeHaat,Organic Products,Flours,25000188,Ragi Flour,11029090,500 Gm,75,56,assets/images/products/ragi_flour.jpg
+64,DeHaat,Organic Products,Honey,25000190,Tulsi Honey 250 Gm,"	04090000",250 Gm,175,131,assets/images/products/tulsi_honey_250.jpg
+65,DeHaat,Organic Products,Honey,25000190,Jamun Honey 250 Gm,"	04090000",250 Gm,175,131,assets/images/products/jamun_honey_250.jpg
+66,DeHaat,Organic Products,Honey,25000190,Eucalyptus Honey 250 Gm,"	04090000",250 Gm,175,131,assets/images/products/eucalyptus_honey_250.jpg
+67,DeHaat,Organic Products,Honey,25000190,Wild Forest Honey 250 Gm,"	04090000",250 Gm,175,131,assets/images/products/wild_forest_honey_250.jpg
+68,DeHaat,Organic Products,Honey,25000191,Wild Forest Honey 500 Gm,"	04090000",500 Gm,320,240,assets/images/products/wild_forest_honey_500.jpg
+69,DeHaat,Organic Products,Powdered Spices,25000193,Spicy Chilli Powder,09042211,100 Gm,90,68,assets/images/products/spicy_chilli_powder.jpg
+70,DeHaat,Organic Products,Powdered Spices,25000194,Coriander Powder,09092190,100 Gm,50,38,assets/images/products/coriander_powder.jpg
+71,DeHaat,Organic Products,Powdered Spices,25000195,Turmeric Powder,09103030,100 Gm,65,49,assets/images/products/turmeric_powder.jpg
+72,DeHaat,Organic Products,Powdered Spices,25000197,Jeera Powder,09093129,100 Gm,160,120,assets/images/products/jeera_powder.jpg
+73,DeHaat,Organic Products,Pulses,25000228,Panchratna Dal,10089090,500 Gm,155,116,assets/images/products/panchratna_dal.jpg
+74,DeHaat,Organic Products,Spices,25000229,Panch Phoran,09109929,100 Gm,70,53,assets/images/products/panch_phoran.jpg
+75,DeHaat,Organic Products,Flours,25000217,Bajra Flour,11029090,500 Gm,70,53,assets/images/products/bajra_flour.jpg
+76,DeHaat,Organic Products,Flours,25000216,Jowar Flour,11029090,500 Gm,70,53,assets/images/products/jowar_flour.jpg
+77,DeHaat,Organic Products,Millets,25000219,Foxtail Millet,10089090,500 Gm,130,98,assets/images/products/foxtail_millet.jpg
+78,DeHaat,Organic Products,Millets,25000220,Barnyard Millet (SAMAK),10089090,500 Gm,125,94,assets/images/products/barnyard_millet.jpg
+79,DeHaat,Organic Products,Millets,25000221,Little Millet,10089090,500 Gm,135,101,assets/images/products/little_millet.jpg
+80,DeHaat,Organic Products,Millets,25000222,Kodo Milltet (Varagu/Arika),10089090,500 Gm,120,90,assets/images/products/kodo_millet.jpg
+81,DeHaat,Organic Products,Millets,25000223,Proso Millet (Pani Varagu),10089090,500 Gm,150,113,assets/images/products/proso_millet.jpg
+82,DeHaat,Organic Products,Honey,25000224,Pure Jamun Honey 500 Gm,04090000,500 Gm,200,150,assets/images/products/jamun_honey_500.jpg
+83,DeHaat,Organic Products,Honey,25000234,Pure Tulsi Honey 500 Gm,04090000,500 Gm,220,165,assets/images/products/tulsi_honey_500.jpg
+84,DeHaat,Organic Products,Honey,25000226,Pure Eyucalyptus Honey 500 Gm,04090000,500 Gm,400,300,assets/images/products/eyucalyptus_honey_500.jpg
+85,DeHaat,Organic Products,Value Added,25000236,Ghee,04059020,500 Gm,1600,1200,assets/images/products/ghee.jpg
+86,DeHaat,Organic Products,"Salt, Sugar & Jaggery",25000235,Jaggery lump,17011410,500 Gm,88,66,assets/images/products/jaggery_lump.jpg
+87,DeHaat,Cold Pressed Oils,Oils,25000237,Mustard Oil 1 L,15149120,1 Ltr,390,293,assets/images/products/mustard_oil.jpg
+88,DeHaat,Cold Pressed Oils,Oils,25000238,Groundnut Oil 1L,15089091,1 Ltr,460,345,assets/images/products/groundnut_oil.jpg
+89,DeHaat,Cold Pressed Oils,Oils,25000239,Sunflower Oil 1L,15121910,1 Ltr,475,356,assets/images/products/sunflower_oil.jpg
+90,DeHaat,Cold Pressed Oils,Oils,25000240,Coconut Oil 1 L,15131900,1 Ltr,580,435,assets/images/products/coconut_oil.jpg
+91,Amul,Organic Products,Flours,ATACP01,Atta 1KG,,1 Kg,50,48,assets/images/products/atta.jpg
+92,Amul,Organic Products,Flours,ATACP02,Atta 5 Kg,,5 Kg,250,225,assets/images/products/atta.jpg
+93,Amul,Organic Products,Flours,ATACP03,Atta 10 Kg,,10 Kg,490,441,assets/images/products/atta.jpg
+94,Amul,Dairy Products,Butter,BTRCP01,Butter 100 Gm,,100 Gm,63,59,assets/images/products/butter_100.jpg
+95,Amul,Dairy Products,Butter,BTRCP02,Butter 500 Gm,,500 Gm,310,295,assets/images/products/butter_500.jpg
+96,Amul,Dairy Products,Butter,BTRCP18,Butter School Pack 10 Gm,,10 Gm,80,78,assets/images/products/school_pack.jpg
+97,Amul,Dairy Products,Butter,WBTCP02,Unsalted Butter 100 Gm,,100 Gm,65,63,assets/images/products/unsalted_butter_100.jpg
+98,Amul,Dairy Products,Cheese,PCHCP02,Cheese Slice 10 Nos.,,200 Gm,145,139,assets/images/products/cheese_slice.jpg
+99,Amul,Dairy Products,Cheese,PCHCP08,Cheese Slice 5 Nos.,,100 Gm,82,77,assets/images/products/cheese_slice.jpg
+100,Amul,Dairy Products,Chocolate,CHTCP08,Fruit n Nut Chocolate 150 Gm,,150 Gm,180,168,assets/images/products/fruit_n_nut_chocolate.jpg
+101,Amul,Dairy Products,Chocolate,CHTCP47,Dark Chocolate 150 Gm,,150 Gm,180,168,assets/images/products/dark_chocolate.jpg
+102,Amul,Dairy Products,Chocolate,CHTCP53,Milk Chocolate 150 Gm,,150 Gm,180,168,assets/images/products/milk_chocolatge.jpg
+103,Amul,Dairy Products,Flavoured Milk,CAFCP08,Kool Cafe 200 ml Pet Btl,,200 ml,30,28,assets/images/products/kool_cafe.jpg
+104,Amul,Dairy Products,Flavoured Milk,FMPCP08,Kool Badam 200 ml Pet Btl,,200 ml,25,24,assets/images/products/kool_badam.jpg
+105,Amul,Dairy Products,Ghee,GHECP65,High Aroma Cow Ghee 200mL JAR,,200 ml,165,157,assets/images/products/high_aroma_ghee.jpg
+106,Amul,Dairy Products,Ghee,GHECP66,High Aroma Cow Ghee 500 ml JAR,,500 ml,385,368,assets/images/products/high_aroma_ghee.jpg
+107,Amul,Dairy Products,Ghee,GHECP68,High Aroma Cow Ghee 1 Ltr TIN,,1 Ltr,765,727,assets/images/products/high_aroma_ghee_tin.jpg
+108,Amul,Dairy Products,Ghee,GHECP76,High Aroma Cow Ghee 500 ml Pouch,,500 ml,360,350,assets/images/products/high_aroma_ghee_500_pouch.jpg
+109,Amul,Dairy Products,Lassi,LASCP19,Lassi 250 ml TB,,250 ml,25,24,assets/images/products/lassi_250.jpg
+110,Amul,Dairy Products,Paneer,PNRCP09,Malai Paneer 250 Gm,,250 Gm,120,110,assets/images/products/malai_paneer.jpg
+111,Amul,Dairy Products,Beverage,PROCP02,PRO 500 Gm Refill,,500 Gm,180,165,assets/images/products/pro.jpg
+112,Amul,Dairy Products,Cookies,BCOCP41,Sugar Free Cookies 200 Gm,,200 Gm,105,95,assets/images/products/sugar_free_cookies.jpg
+113,Amul,Dairy Products,Chocolate,CHTCP92,INDIA Origin MILK Chocolate 125 Gm,,125 Gm,200,150,assets/images/products/indian_origin_milk_chocolate.jpg
+114,Amul,Dairy Products,Chocolate,CHTCP123,Velvett Milk Chocolate 150 Gm,,150 Gm,200,160,assets/images/products/velvet_milk_chocolate.jpg
+115,Amul,Dairy Products,Cookies,BCOCP08,Butter Cookies 50 Gm,,50 Gm,16,15,assets/images/products/butter_cookies.jpg
+116,Amul,Organic Products,Pulses,ORGTDCP01,Amul Toor Dal 500 Gm,,500 Gm,110,100,assets/images/products/amul_toor_dal.jpg
+117,Amul,Organic Products,Pulses,ORGTDCP02,Amul Toor Dal 1 Kg,,1 Kg,220,200,assets/images/products/amul_toor_dal.jpg
+118,Amul,Dairy Products,Buttermilk TP,BTMCP03,Premium Spiced Buttermilk 200 ml,,200 ml,15,14,assets/images/products/premium_spiced_buttermilk.jpg

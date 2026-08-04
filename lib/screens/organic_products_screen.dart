@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../models/product.dart';
 import '../providers/cart_provider.dart';
-import '../screens/cart_screen.dart';
 import '../services/product_service.dart';
+import '../services/search_service.dart';
+import '../widgets/product_search_bar.dart';
 import '../widgets/product_tile.dart';
 
 class OrganicProductsScreen extends StatefulWidget {
@@ -15,15 +17,35 @@ class OrganicProductsScreen extends StatefulWidget {
       _OrganicProductsScreenState();
 }
 
-class _OrganicProductsScreenState extends State<OrganicProductsScreen> {
+class _OrganicProductsScreenState
+    extends State<OrganicProductsScreen> {
   late Future<List<Product>> products;
+
+  final TextEditingController _searchController =
+      TextEditingController();
+
+  String _searchText = "";
 
   @override
   void initState() {
     super.initState();
+
     final service = ProductService();
     products = service.loadProducts();
   }
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
+
+  List<Product> _filterProducts(List<Product> allProducts) {
+  return SearchService.filterProducts(
+    products: allProducts,
+    searchText: _searchText,
+  );
+}
 
   @override
   Widget build(BuildContext context) {
@@ -45,12 +67,7 @@ class _OrganicProductsScreenState extends State<OrganicProductsScreen> {
                   IconButton(
                     icon: const Icon(Icons.shopping_cart),
                     onPressed: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const CartScreen(),
-                        ),
-                      );
+                      context.go('/cart');
                     },
                   ),
 
@@ -91,7 +108,8 @@ class _OrganicProductsScreenState extends State<OrganicProductsScreen> {
       body: FutureBuilder<List<Product>>(
         future: products,
         builder: (context, snapshot) {
-          if (snapshot.connectionState == ConnectionState.waiting) {
+          if (snapshot.connectionState ==
+              ConnectionState.waiting) {
             return const Center(
               child: CircularProgressIndicator(),
             );
@@ -103,23 +121,68 @@ class _OrganicProductsScreenState extends State<OrganicProductsScreen> {
             );
           }
 
-          final items = snapshot.data!;
+          final allProducts = snapshot.data!;
 
-          return GridView.builder(
-            padding: const EdgeInsets.all(16),
-            itemCount: items.length,
-            gridDelegate:
-                const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: 14,
-              mainAxisSpacing: 14,
-              childAspectRatio: 0.90,
-            ),
-            itemBuilder: (context, index) {
-              return ProductTile(
-                product: items[index],
-              );
-            },
+          final filteredProducts =
+              _filterProducts(allProducts);
+
+          return Column(
+            children: [
+
+              //===============================
+              // SEARCH BAR
+              //===============================
+
+              Padding(
+  padding: const EdgeInsets.fromLTRB(12, 12, 12, 6),
+  child: ProductSearchBar(
+    controller: _searchController,
+    onChanged: (value) {
+      setState(() {
+        _searchText = value;
+      });
+    },
+  ),
+),
+
+              Padding(
+                padding: const EdgeInsets.only(
+                  left: 12,
+                  right: 12,
+                  bottom: 8,
+                ),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: Text(
+                    "Showing ${filteredProducts.length} of ${allProducts.length} Products",
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black54,
+                    ),
+                  ),
+                ),
+              ),
+
+              Expanded(
+                child: GridView.builder(
+                  padding: const EdgeInsets.all(8),
+                  itemCount: filteredProducts.length,
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 8,
+                    mainAxisSpacing: 8,
+                    mainAxisExtent: 320,
+                  ),
+                  itemBuilder: (context, index) {
+                    return ProductTile(
+                      product: filteredProducts[index],
+                    );
+                  },
+                ),
+              ),
+            ],
           );
         },
       ),

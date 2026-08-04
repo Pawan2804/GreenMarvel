@@ -3,13 +3,22 @@ import 'package:flutter/material.dart';
 class ProductCard extends StatelessWidget {
   final String emoji;
   final String productName;
+  final String weight;
   final String price;
+  final String mrp;
+
+  final VoidCallback? onTap;
+  final VoidCallback? onAdd;
 
   const ProductCard({
     super.key,
     required this.emoji,
     required this.productName,
+    required this.weight,
     required this.price,
+    required this.mrp,
+    this.onTap,
+    this.onAdd,
   });
 
   @override
@@ -20,100 +29,130 @@ class ProductCard extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(18),
       ),
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(
-          children: [
-            Container(
-              width: 72,
-              height: 72,
-              decoration: BoxDecoration(
-                color: Colors.green.shade50,
-                borderRadius: BorderRadius.circular(14),
-              ),
-              child: Center(
-                child: Text(
-                  emoji,
-                  style: const TextStyle(fontSize: 42),
+
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(18),
+
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+
+          child: Row(
+            children: [
+              //==========================================
+              // PRODUCT IMAGE / EMOJI
+              //==========================================
+
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: Colors.green.shade50,
+                  borderRadius: BorderRadius.circular(14),
                 ),
-              ),
-            ),
-
-            const SizedBox(width: 16),
-
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    productName,
+                child: Center(
+                  child: Text(
+                    emoji,
                     style: const TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
+                      fontSize: 42,
                     ),
                   ),
+                ),
+              ),
 
-                  const SizedBox(height: 4),
+              const SizedBox(width: 16),
 
-                  const Text(
-                    '1 kg Pack',
-                    style: TextStyle(
-                      fontSize: 13,
-                      color: Colors.grey,
+              //==========================================
+              // PRODUCT INFORMATION
+              //==========================================
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment:
+                      CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      productName,
+                      style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
-                  ),
 
-                  const SizedBox(height: 10),
+                    const SizedBox(height: 4),
 
-                  Row(
-                    children: [
-                      Text(
-                        price,
-                        style: const TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.bold,
-                          color: Colors.green,
-                        ),
+                    Text(
+                      weight,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Colors.grey,
                       ),
+                    ),
 
-                      const SizedBox(width: 8),
+                    const SizedBox(height: 10),
 
-                      const Text(
-                        'MRP ₹240',
-                        style: TextStyle(
-                          fontSize: 13,
-                          color: Colors.grey,
-                          decoration: TextDecoration.lineThrough,
+                    Row(
+                      children: [
+                        Text(
+                          price,
+                          style: const TextStyle(
+                            fontSize: 18,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.green,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            ),
 
-            ElevatedButton(
-              onPressed: () {},
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.green,
-                foregroundColor: Colors.white,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 18,
-                  vertical: 12,
-                ),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              child: const Text(
-                'ADD',
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: 0.5,
+                        const SizedBox(width: 8),
+
+                        Text(
+                          'MRP $mrp',
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: Colors.grey,
+                            decoration:
+                                TextDecoration.lineThrough,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
               ),
-            ),
-          ],
+
+              const SizedBox(width: 8),
+
+              //==========================================
+              // ADD BUTTON
+              //==========================================
+
+              ElevatedButton(
+                onPressed: onAdd,
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: Colors.green,
+                  foregroundColor: Colors.white,
+                  disabledBackgroundColor:
+                      Colors.grey.shade300,
+                  disabledForegroundColor:
+                      Colors.grey.shade600,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 18,
+                    vertical: 12,
+                  ),
+                  shape: RoundedRectangleBorder(
+                    borderRadius:
+                        BorderRadius.circular(10),
+                  ),
+                ),
+                child: const Text(
+                  'ADD',
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

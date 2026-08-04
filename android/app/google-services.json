@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "205885204009",
+    "project_id": "green-marvels",
+    "storage_bucket": "green-marvels.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:205885204009:android:d4fed37690e8b8bb4e5e38",
+        "android_client_info": {
+          "package_name": "com.example.project_ananta"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLNpyZwd70TrhPBPU59aMuKJWqsIuoMNw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

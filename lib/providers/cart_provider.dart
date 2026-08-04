@@ -17,12 +17,46 @@ class CartProvider extends ChangeNotifier {
     );
   }
 
-  /// Total cart value
+  /// Total cart value (Selling Price)
   double get totalAmount {
     return _items.fold(
       0.0,
       (sum, item) => sum + item.totalPrice,
     );
+  }
+
+  /// Total MRP
+  double get totalMrp {
+    return _items.fold(
+      0.0,
+      (sum, item) =>
+          sum + (item.product.mrp * item.quantity),
+    );
+  }
+
+  /// Total Selling Price
+  double get totalSellingPrice {
+    return _items.fold(
+      0.0,
+      (sum, item) =>
+          sum + (item.product.sellingPrice * item.quantity),
+    );
+  }
+
+  /// Total Savings
+  double get totalSavings {
+    return totalMrp - totalSellingPrice;
+  }
+
+  /// Delivery Charges
+  double get deliveryCharges {
+    // Change this later if delivery charges apply.
+    return 0.0;
+  }
+
+  /// Final Amount Payable
+  double get amountPayable {
+    return totalSellingPrice + deliveryCharges;
   }
 
   /// Add product to cart
