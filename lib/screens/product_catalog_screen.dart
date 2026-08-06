@@ -313,7 +313,7 @@ class _ProductCatalogScreenState
                     crossAxisCount: 2,
                     crossAxisSpacing: 8,
                     mainAxisSpacing: 8,
-                    mainAxisExtent: 320,
+                    mainAxisExtent: 345,
                   ),
                   itemBuilder:
                       (context, index) {

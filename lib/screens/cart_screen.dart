@@ -101,11 +101,13 @@ class CartScreen extends StatelessWidget {
                 ),
               ),
 
-              Container(
-                padding:
-                    const EdgeInsets.all(
-                  20,
-                ),
+              Flexible(
+  child: SingleChildScrollView(
+    child: Container(
+      padding:
+          const EdgeInsets.all(
+        20,
+      ),
                 decoration:
                     const BoxDecoration(
                   color: AppColors.white,
@@ -322,12 +324,14 @@ class CartScreen extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ),
+                   ),
                   ],
                 ),
               ),
-            ],
-          );
+            ),
+          ),
+        ],
+      );
         },
       ),
     );
