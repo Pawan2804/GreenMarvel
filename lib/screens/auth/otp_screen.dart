@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
@@ -7,6 +9,7 @@ import '../../core/app_controller.dart';
 import '../../core/navigation_service.dart';
 import '../../providers/customer_provider.dart';
 import '../../providers/session_provider.dart';
+import 'login_screen.dart';
 
 class OtpScreen extends StatefulWidget {
   final String from;
@@ -33,11 +36,13 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 
   //----------------------------------------------------------
-  // Verify OTP
+  // Verify OTP with Firebase
   //----------------------------------------------------------
 
   Future<void> verifyOtp() async {
-    if (otpController.text.trim().length != 6) {
+    final otp = otpController.text.trim();
+
+    if (otp.length != 6) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
           content: Text(
@@ -52,78 +57,161 @@ class _OtpScreenState extends State<OtpScreen> {
       _isVerifying = true;
     });
 
-    final sessionProvider =
-        Provider.of<SessionProvider>(
-      context,
-      listen: false,
-    );
+    try {
+      if (kIsWeb) {
+        //----------------------------------------------------
+        // Chrome / Web verification
+        //----------------------------------------------------
 
-    final customerProvider =
-        Provider.of<CustomerProvider>(
-      context,
-      listen: false,
-    );
+        final confirmationResult =
+            FirebaseOtpData.confirmationResult;
 
-    await sessionProvider.markLoggedIn();
+        if (confirmationResult == null) {
+          throw Exception(
+            "OTP session not found. Please return to Login and request OTP again.",
+          );
+        }
 
-    final destination =
-        await AppController.afterOtp(
-      customerProvider: customerProvider,
-      requestedRoute: widget.from,
-    );
+        await confirmationResult.confirm(otp);
+      } else {
+        //----------------------------------------------------
+        // Android / iOS verification
+        //----------------------------------------------------
 
-    if (!mounted) return;
+        final verificationId =
+            FirebaseOtpData.verificationId;
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text(
-          "OTP Verified Successfully",
+        if (verificationId == null) {
+          throw Exception(
+            "OTP session not found. Please return to Login and request OTP again.",
+          );
+        }
+
+        final credential =
+            PhoneAuthProvider.credential(
+          verificationId: verificationId,
+          smsCode: otp,
+        );
+
+        await FirebaseAuth.instance
+            .signInWithCredential(credential);
+      }
+
+      //------------------------------------------------------
+      // Firebase authentication succeeded
+      //------------------------------------------------------
+
+      if (!mounted) return;
+
+      final sessionProvider =
+          Provider.of<SessionProvider>(
+        context,
+        listen: false,
+      );
+
+      final customerProvider =
+          Provider.of<CustomerProvider>(
+        context,
+        listen: false,
+      );
+
+      await sessionProvider.markLoggedIn();
+
+      final destination =
+          await AppController.afterOtp(
+        customerProvider: customerProvider,
+        requestedRoute: widget.from,
+      );
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            "OTP Verified Successfully",
+          ),
         ),
-      ),
-    );
+      );
 
-    switch (destination) {
-      case AppDestination.login:
-        context.go(
-          NavigationService.login,
-        );
-        break;
+      //------------------------------------------------------
+      // Existing Project Ananta navigation
+      //------------------------------------------------------
 
-      case AppDestination.profile:
-        context.go(
-          "${NavigationService.profile}?from=${widget.from}",
-        );
-        break;
+      switch (destination) {
+        case AppDestination.login:
+          context.go(
+            NavigationService.login,
+          );
+          break;
 
-      case AppDestination.home:
-        context.go(
-          NavigationService.home,
-        );
-        break;
+        case AppDestination.profile:
+          context.go(
+            "${NavigationService.profile}?from=${widget.from}",
+          );
+          break;
 
-      case AppDestination.checkout:
-        context.go(
-          NavigationService.checkout,
-        );
-        break;
+        case AppDestination.home:
+          context.go(
+            NavigationService.home,
+          );
+          break;
 
-      case AppDestination.account:
-        context.go(
-          NavigationService.account,
-        );
-        break;
+        case AppDestination.checkout:
+          context.go(
+            NavigationService.checkout,
+          );
+          break;
 
-      case AppDestination.payment:
-        context.go(
-          NavigationService.payment,
-        );
-        break;
+        case AppDestination.account:
+          context.go(
+            NavigationService.account,
+          );
+          break;
 
-      case AppDestination.orders:
-        context.go(
-          NavigationService.myOrders,
-        );
-        break;
+        case AppDestination.payment:
+          context.go(
+            NavigationService.payment,
+          );
+          break;
+
+        case AppDestination.orders:
+          context.go(
+            NavigationService.myOrders,
+          );
+          break;
+      }
+    } on FirebaseAuthException catch (error) {
+      if (!mounted) return;
+
+      String message =
+          error.message ?? "OTP verification failed.";
+
+      if (error.code == 'invalid-verification-code') {
+        message =
+            "The OTP entered is incorrect. Please try again.";
+      }
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(message),
+        ),
+      );
+    } catch (error) {
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            error.toString(),
+          ),
+        ),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isVerifying = false;
+        });
+      }
     }
   }
 
@@ -155,7 +243,7 @@ class _OtpScreenState extends State<OtpScreen> {
       ),
 
       body: SafeArea(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.symmetric(
             horizontal: 24,
             vertical: 20,
@@ -181,13 +269,13 @@ class _OtpScreenState extends State<OtpScreen> {
                   "Verify OTP",
                   style: TextStyle(
                     fontSize: 28,
-                    fontWeight:
-                        FontWeight.bold,
-                    color:
-                        AppColors.primaryGreen,
+                    fontWeight: FontWeight.bold,
+                    color: AppColors.primaryGreen,
                   ),
                 ),
-              ),              const SizedBox(height: 10),
+              ),
+
+              const SizedBox(height: 10),
 
               const Center(
                 child: Text(
@@ -218,7 +306,8 @@ class _OtpScreenState extends State<OtpScreen> {
                   filled: true,
                   fillColor: Colors.white,
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius:
+                        BorderRadius.circular(12),
                   ),
                 ),
               ),
@@ -229,9 +318,8 @@ class _OtpScreenState extends State<OtpScreen> {
                 width: double.infinity,
                 height: 55,
                 child: ElevatedButton(
-                  onPressed: _isVerifying
-                      ? null
-                      : verifyOtp,
+                  onPressed:
+                      _isVerifying ? null : verifyOtp,
                   style: ElevatedButton.styleFrom(
                     backgroundColor:
                         AppColors.primaryGreen,
@@ -269,33 +357,25 @@ class _OtpScreenState extends State<OtpScreen> {
                   onPressed: _isVerifying
                       ? null
                       : () {
-                          ScaffoldMessenger.of(
-                                  context)
-                              .showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                "OTP resent successfully.",
-                              ),
-                            ),
+                          context.go(
+                            '/login?from=${widget.from}',
                           );
                         },
                   child: const Text(
-                    "Resend OTP",
+                    "Request New OTP",
                     style: TextStyle(
-                      color:
-                          AppColors.primaryGreen,
-                      fontWeight:
-                          FontWeight.bold,
+                      color: AppColors.primaryGreen,
+                      fontWeight: FontWeight.bold,
                     ),
                   ),
                 ),
               ),
 
-              const Spacer(),
+              const SizedBox(height: 40),
 
               const Center(
                 child: Text(
-                  "Didn't receive the OTP?\nTap 'Resend OTP' after a few seconds.",
+                  "Didn't receive the OTP?\nReturn to Login to request a new OTP.",
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.grey,
@@ -303,6 +383,8 @@ class _OtpScreenState extends State<OtpScreen> {
                   ),
                 ),
               ),
+
+              const SizedBox(height: 20),
             ],
           ),
         ),
