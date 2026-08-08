@@ -47,7 +47,7 @@ class GreenMarvelsApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         title: 'Green Marvels',
         theme: ThemeData(
-          primarySwatch: Colors.green,
+          primarySwatch: Colors.blue,
           useMaterial3: true,
         ),
         routerConfig: appRouter,
